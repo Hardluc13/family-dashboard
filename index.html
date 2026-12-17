@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;700&display=swap">
+<style>
+:root{--ink:#111;--paper:#f3e6c4;--red:#d6281f;--yel:#f2b705;--grn:#2e8b57;--blu:#1f6f9f;--cream:#fff6e0;
+--o:-.1rem -.1rem 0 #111,.1rem -.1rem 0 #111,-.1rem .1rem 0 #111,.1rem .1rem 0 #111,0 .15rem 0 #111,0 -.15rem 0 #111}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:1.05vw}
+body{background:#000;color:var(--ink);font-family:Oswald,Impact,"Arial Narrow",sans-serif;font-weight:500;height:100vh;overflow:hidden;padding:.8rem 1.6rem;display:flex;flex-direction:column;gap:1.6rem}
+header{display:grid;grid-template-columns:8rem 1fr 8rem;align-items:center;height:8.2rem}
+header>svg{height:8rem;width:8rem}
+.mid{text-align:center}
+.mid .rb{width:25rem;height:auto;display:block;margin:0 auto}
+#date{font-size:1.9rem;color:var(--cream);text-shadow:var(--o);letter-spacing:.05rem;margin-top:-.4rem;font-weight:700}
+.bt{font:30px "Alfa Slab One",Impact,serif;fill:var(--cream);stroke:#111;stroke-width:7;paint-order:stroke;stroke-linejoin:round}
+.bt.big{font-size:40px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:2rem}
+.col{display:flex;flex-direction:column;gap:2.2rem;min-height:0}
+.panel{position:relative;background:radial-gradient(ellipse at center,#f6ead0 55%,#dcc79a 100%);border:.3rem solid #111;
+box-shadow:inset 0 0 0 .2rem var(--paper),inset 0 0 0 .32rem #111,.5rem .5rem 0 var(--c,var(--red));padding:2.6rem 1rem .8rem;flex:1;min-height:0;overflow:hidden}
+.ban{position:absolute;top:-.1rem;left:50%;transform:translateX(-50%);width:13rem;height:auto;z-index:2;overflow:visible}
+.panelw{position:relative;flex:1;min-height:0;display:flex}
+.panelw.auto{flex:0 0 auto}
+.panelw .ban{top:-1.9rem}
+.panelw .panel{flex:1}
+.row{display:flex;align-items:center;gap:.7rem;padding:.25rem .3rem;font-size:1.5rem;line-height:1.15;border-bottom:.1rem dashed rgba(17,17,17,.3)}
+.row .t{color:var(--red);min-width:5.4rem;font-weight:700}
+.row .w{flex:1;font-weight:700}
+.who{background:var(--p,#fff);color:#111;border:.13rem solid #111;font-size:1rem;padding:0 .5rem;font-weight:700;border-radius:.2rem}
+.day{font-family:"Alfa Slab One",Impact,serif;color:var(--blu);font-size:1.2rem;margin:.6rem 0 .1rem}
+.empty{color:#6b5a3a;font-size:1.3rem;padding:.3rem}
+.tonight{display:flex;align-items:center;justify-content:center;gap:.6rem;background:var(--red);border:.2rem solid #111;padding:.4rem .5rem;margin-bottom:.6rem;text-align:center}
+.tonight small{display:block;font-size:1.1rem;font-weight:700;color:var(--yel);text-shadow:var(--o)}
+.tonight .big{font-family:"Alfa Slab One",Impact,serif;font-size:2.1rem;line-height:1.1;color:var(--cream);text-shadow:var(--o)}
+.tonight svg{width:2rem;height:2rem;flex:none}
+.meal{display:flex;gap:.7rem;font-size:1.25rem;padding:.05rem .5rem;font-weight:700;color:#4a3d22}
+.meal b{min-width:3.2rem;color:var(--blu)}
+.meal.on{background:var(--yel);border:.12rem solid #111;color:#111}
+.cds{display:flex;gap:.8rem}
+.cd{flex:1;text-align:center}
+.hw{position:relative}
+.hw svg{width:100%;height:auto;display:block}
+.hw .n{position:absolute;left:0;right:0;top:30%;font-family:"Alfa Slab One",Impact,serif;font-size:2.6rem;line-height:1;color:var(--cream);text-shadow:var(--o)}
+.hw .n.sm{font-size:1.4rem;top:38%}
+.cd .l{font-size:1.15rem;font-weight:700;line-height:1.1}
+.rose{position:absolute;right:.4rem;bottom:.3rem;width:6rem;height:6rem;z-index:0}
+#todos{position:relative;z-index:1}
+.od{color:var(--red);font-weight:700}
+footer{font-size:.9rem;color:#888;text-align:right;margin-top:-1rem}
+footer.err{color:#ff6b6b}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="rib" viewBox="0 0 300 70">
+      <polygon points="36,24 6,24 18,43 6,62 36,62" fill="#8c1a14" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="264,24 294,24 282,43 294,62 264,62" fill="#8c1a14" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="30" y="6" width="240" height="44" fill="currentColor" stroke="#111" stroke-width="4"/>
+    </symbol>
+    <symbol id="heart" viewBox="-4 -4 108 98">
+      <path d="M50 85 C10 55 0 35 0 22 C0 8 12 0 25 0 C37 0 46 7 50 16 C54 7 63 0 75 0 C88 0 100 8 100 22 C100 35 90 55 50 85 Z" fill="#d6281f" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M13 22 C13 14 19 9 27 9" fill="none" stroke="#fff6e0" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 40 40">
+      <polygon points="20,2 25,15 39,15 28,24 32,38 20,29 8,38 12,24 1,15 15,15" fill="#f2b705" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="hd" viewBox="0 0 120 150">
+      <g transform="translate(10,50)"><use href="#heart" width="100" height="90"/></g>
+      <polygon points="48,57 72,57 60,148" fill="#e8e2d0" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="60" y1="62" x2="60" y2="128" stroke="#9a9484" stroke-width="3"/>
+      <rect x="30" y="48" width="60" height="10" rx="4" fill="#f2b705" stroke="#111" stroke-width="4"/>
+      <rect x="54" y="20" width="12" height="28" fill="#2e8b57" stroke="#111" stroke-width="4"/>
+      <circle cx="60" cy="12" r="9" fill="#f2b705" stroke="#111" stroke-width="4"/>
+    </symbol>
+    <symbol id="rose" viewBox="0 0 100 100">
+      <path d="M50 70 V98" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+      <path d="M50 70 V98" stroke="#2e8b57" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="22" cy="70" rx="20" ry="9" transform="rotate(-30 22 70)" fill="#2e8b57" stroke="#111" stroke-width="4"/>
+      <ellipse cx="78" cy="70" rx="20" ry="9" transform="rotate(30 78 70)" fill="#2e8b57" stroke="#111" stroke-width="4"/>
+      <circle cx="50" cy="42" r="30" fill="#d6281f" stroke="#111" stroke-width="5"/>
+      <path d="M50 42 m-8 0 a8 8 0 1 1 8 8 a16 16 0 1 1 -16 -16 a24 24 0 0 1 40 14" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <svg viewBox="0 0 120 150"><use href="#hd"/></svg>
+  <div class="mid">
+    <svg class="rb" viewBox="0 0 300 70"><use href="#rib" style="color:#f2b705"/><text id="clock" class="bt big" x="150" y="40" text-anchor="middle">--:--</text></svg>
+    <div id="date"></div>
+  </div>
+  <svg viewBox="0 0 120 150"><use href="#hd"/></svg>
+</header>
+
+<main>
+  <div class="col">
+    <div class="panelw">
+      <svg class="ban" viewBox="0 0 300 70"><use href="#rib" style="color:#2e8b57"/><text class="bt" x="150" y="38" text-anchor="middle">TODAY</text></svg>
+      <section class="panel" style="--c:var(--yel)"><div id="today"></div></section>
+    </div>
+    <div class="panelw auto">
+      <svg class="ban" viewBox="0 0 300 70"><use href="#rib" style="color:#d6281f"/><text class="bt" x="150" y="38" text-anchor="middle">COUNTDOWN</text></svg>
+      <section class="panel" style="--c:var(--grn)"><div id="cds" class="cds"></div></section>
+    </div>
+  </div>
+  <div class="col">
+    <div class="panelw">
+      <svg class="ban" viewBox="0 0 300 70"><use href="#rib" style="color:#1f6f9f"/><text class="bt" x="150" y="38" text-anchor="middle">COMING UP</text></svg>
+      <section class="panel" style="--c:var(--blu)"><div id="soon"></div></section>
+    </div>
+  </div>
+  <div class="col">
+    <div class="panelw auto">
+      <svg class="ban" viewBox="0 0 300 70"><use href="#rib" style="color:#f2b705"/><text class="bt" x="150" y="38" text-anchor="middle">DINNER</text></svg>
+      <section class="panel" style="--c:var(--red)"><div id="meals"></div></section>
+    </div>
+    <div class="panelw">
+      <svg class="ban" viewBox="0 0 300 70"><use href="#rib" style="color:#2e8b57"/><text class="bt" x="150" y="38" text-anchor="middle">TO-DO</text></svg>
+      <section class="panel" style="--c:var(--yel)"><svg class="rose" viewBox="0 0 100 100"><use href="#rose"/></svg><div id="todos"></div></section>
+    </div>
+  </div>
+</main>
+<footer id="status"></footer>
+
+<script>
+// ====== SETUP: paste your Google Sheet ID here ======
+// It's the long string in the sheet's URL: docs.google.com/spreadsheets/d/THIS_PART/edit
+const SHEET_ID = '1H0jA6wuMN9ECiSa6vwTakPnIlohLbZ90ZwZ996qGLzg';
+const REFRESH_MS = 60000;
+// =====================================================
+
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let data = null, lastOk = null, failed = false;
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function parseCSV(t){
+  const rows=[]; let r=[], f='', q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c==='"') q=true;
+    else if(c===','){ r.push(f); f='' }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n') i++; r.push(f); rows.push(r); r=[]; f='' }
+    else f+=c;
+  }
+  if(f||r.length){ r.push(f); rows.push(r) }
+  return rows;
+}
+function toObjs(rows){
+  if(!rows.length) return [];
+  const h = rows[0].map(x => x.trim());
+  return rows.slice(1).filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(h.map((k,i) => [k, (r[i]||'').trim()])));
+}
+async function tab(name){
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`;
+  const res = await fetch(url, {cache:'no-store'});
+  if(!res.ok) throw new Error(name + ' ' + res.status);
+  return toObjs(parseCSV(await res.text()));
+}
+
+function parseDate(s){
+  s = (s||'').trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(+m[1], m[2]-1, +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);   // US format M/D/YYYY
+  if(m) return new Date(+m[3], m[1]-1, +m[2]);
+  return null;
+}
+function parseTime(s){
+  const m = (s||'').match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+  if(!m) return null;
+  let h = +m[1];
+  if(m[3]){ const pm = m[3].toUpperCase()==='PM'; if(pm&&h<12) h+=12; if(!pm&&h===12) h=0 }
+  return h*60 + +m[2];
+}
+function fmtTime(min){
+  if(min==null) return 'ALL DAY';
+  const h=Math.floor(min/60), m=min%60;
+  return ((h%12)||12) + ':' + String(m).padStart(2,'0') + ' ' + (h<12?'AM':'PM');
+}
+const midnight = () => { const d=new Date(); d.setHours(0,0,0,0); return d };
+const diffDays = d => Math.round((d - midnight())/864e5);
+const yes = s => /^(y|yes|true|1)$/i.test((s||'').trim());
+
+function pcolor(who){
+  const p = (data.people||[]).find(x => x.Person.toLowerCase() === (who||'').toLowerCase());
+  return p && /^#/.test(p.Color) ? p.Color : '#ffffff';
+}
+const tag = who => who ? `<span class="who" style="--p:${pcolor(who)}">${esc(who)}</span>` : '';
+const star = '<svg viewBox="0 0 40 40"><use href="#star"/></svg>';
+
+function render(){
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  document.getElementById('date').textContent = now.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+  if(!data) return;
+
+  const ev = data.events.map(e => ({...e, d:parseDate(e.Date), t:parseTime(e.Time)})).filter(e => e.d)
+    .map(e => ({...e, n:diffDays(e.d)}));
+  const byTime = (a,b) => (a.t ?? -1) - (b.t ?? -1);
+
+  // Today
+  const today = ev.filter(e => e.n===0).sort(byTime);
+  document.getElementById('today').innerHTML = today.length
+    ? today.map(e => `<div class="row"><span class="t">${fmtTime(e.t)}</span><span class="w">${esc(e.What)}</span>${tag(e.Who)}</div>`).join('')
+    : '<div class="empty">Nothing scheduled. Enjoy it.</div>';
+
+  // Coming up (next 14 days)
+  const soon = ev.filter(e => e.n>=1 && e.n<=14).sort((a,b) => a.n-b.n || byTime(a,b));
+  let html='', last=null;
+  for(const e of soon){
+    if(e.n!==last){ last=e.n; html += `<div class="day">${e.d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}).toUpperCase()}</div>` }
+    html += `<div class="row"><span class="t">${e.t==null?'':fmtTime(e.t)}</span><span class="w">${esc(e.What)}</span>${tag(e.Who)}</div>`;
+  }
+  document.getElementById('soon').innerHTML = html || '<div class="empty">Nothing in the next 2 weeks.</div>';
+
+  // Countdowns (hearts)
+  const cds = ev.filter(e => yes(e.Countdown) && e.n>=0).sort((a,b) => a.n-b.n).slice(0,3);
+  document.getElementById('cds').innerHTML = cds.length
+    ? cds.map(e => `<div class="cd"><div class="hw"><svg viewBox="-4 -4 108 98"><use href="#heart"/></svg><span class="n ${e.n===0?'sm':''}">${e.n===0?'TODAY':e.n}</span></div><div class="l">${e.n===0?'':(e.n===1?'day · ':'days · ')}${esc(e.What)}</div></div>`).join('')
+    : '<div class="empty">Mark events with Y in the Countdown column.</div>';
+
+  // Meals
+  const dow = DAYS[(now.getDay()+6)%7];
+  const meals = DAYS.map(d => data.meals.find(m => (m.Day||'').slice(0,3).toLowerCase() === d.toLowerCase()) || {Day:d,Dinner:''});
+  const tn = meals.find(m => m.Day.slice(0,3).toLowerCase() === dow.toLowerCase());
+  document.getElementById('meals').innerHTML =
+    `<div class="tonight">${star}<div><small>TONIGHT</small><div class="big">${esc(tn.Dinner) || 'Not planned'}</div></div>${star}</div>` +
+    meals.map(m => `<div class="meal ${m.Day.slice(0,3).toLowerCase()===dow.toLowerCase()?'on':''}"><b>${esc(m.Day.slice(0,3))}</b><span>${esc(m.Dinner)}</span></div>`).join('');
+
+  // Todos
+  const todos = data.todos.filter(t => !yes(t.Done) && t.Task);
+  document.getElementById('todos').innerHTML = todos.length
+    ? todos.map(t => { const d=parseDate(t.Due), od = d && diffDays(d)<0;
+        return `<div class="row"><span class="w">${esc(t.Task)}</span>${d?`<span class="${od?'od':''}">${od?'LATE ':''}${d.getMonth()+1}/${d.getDate()}</span>`:''}${tag(t.Who)}</div>` }).join('')
+    : '<div class="empty">All done!</div>';
+
+  const st = document.getElementById('status');
+  st.className = failed ? 'err' : '';
+  st.textContent = failed ? "Can't reach the sheet. Showing last data from " + lastOk.toLocaleTimeString()
+                          : (lastOk ? 'Updated ' + lastOk.toLocaleTimeString() : '');
+}
+
+function demo(){
+  const d = n => { const x=new Date(); x.setDate(x.getDate()+n); return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate() };
+  return {
+    events:[
+      {Date:d(0),Time:'15:30',Who:'John',What:'Pickup from school',Countdown:''},
+      {Date:d(0),Time:'18:00',Who:'Chad',What:'Dentist',Countdown:''},
+      {Date:d(1),Time:'',Who:'All',What:'Holiday party',Countdown:''},
+      {Date:d(3),Time:'10:00',Who:'Jen',What:'Hair appointment',Countdown:''},
+      {Date:d(8),Time:'',Who:'All',What:'Christmas',Countdown:'Y'},
+      {Date:d(14),Time:'',Who:'All',What:'New Year',Countdown:'Y'}],
+    meals: DAYS.map((x,i) => ({Day:x, Dinner:['Tacos','Spaghetti','Chili','Pizza night','Burgers','Grill out','Roast'][i]})),
+    todos:[{Task:'Fix porch light',Who:'Chad',Due:d(2),Done:'FALSE'},{Task:'Buy wrapping paper',Who:'Jen',Due:'',Done:'FALSE'}],
+    people:[{Person:'Chad',Color:'#FFD400'},{Person:'Jen',Color:'#FF3B3B'},{Person:'John',Color:'#00C2FF'},{Person:'All',Color:'#FFFFFF'}]
+  };
+}
+
+async function load(){
+  if(SHEET_ID === 'PASTE_SHEET_ID_HERE'){ data = demo(); lastOk = new Date(); document.getElementById('status').textContent='Demo data. Set SHEET_ID in the file to use your sheet.'; render(); return }
+  try{
+    const [events, meals, todos, people] = await Promise.all([tab('Events'),tab('Meals'),tab('Todos'),tab('People')]);
+    data = {events, meals, todos, people}; lastOk = new Date(); failed = false;
+  }catch(e){ console.error(e); failed = true }
+  render();
+}
+
+load();
+setInterval(load, REFRESH_MS);
+setInterval(render, 15000);
+</script>
+</body>
+</html>
